@@ -9,7 +9,7 @@ import Heading from "@/shared/components/ui/SectionHeading";
 import { Product } from "@/types";
 import { ProductGridSkeleton } from "@/shared/components/ui/ProductGridSkeleton";
 import useData from "@/hooks/getData";
-import SpecularButton from "@/shared/components/motion/SpecularButton";
+import OutlineButton from "@/shared/components/ui/OutlineButton";
 import { useLocale } from "@/shared/i18n/LocaleProvider";
 
 const EMPTY_PRODUCTS: Product[] = [];
@@ -142,26 +142,11 @@ export default function NewArrivalsGrid() {
           </div>
         )}
 
-        {/* ── View All CTA with SpecularButton ── */}
+        {/* ── View All CTA ── */}
         <div className="flex w-full flex-col items-center justify-center pt-4 pb-6">
-          <SpecularButton
-            size="sm"
-            radius={999}
-            tintOpacity={0}
-            blur={1}
-            intensity={1}
-            shineSize={15}
-            shineFade={20}
-            thickness={1}
-            speed={1.3}
-            followMouse={false}
-            proximity={250}
-            autoAnimate={false}
-            className="min-w-[220px] cursor-pointer px-10 py-3.5 text-xs font-black uppercase tracking-[0.18em] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md **:bg-transparent! **:font-black!"
-            onClick={handelClick}
-          >
+          <OutlineButton onClick={handelClick}>
             {t("exploreArchive")} ↗
-          </SpecularButton>
+          </OutlineButton>
         </div>
 
         {/* Architectural Divider */}

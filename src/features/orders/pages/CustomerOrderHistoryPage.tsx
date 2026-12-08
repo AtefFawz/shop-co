@@ -29,7 +29,7 @@ export default function CustomerOrderHistoryPage() {
 
   if (loading && !data) {
     return (
-      <section className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary">
+      <section className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary">
         <div className="Responsive animate-pulse space-y-6">
           <div className="h-16 w-full rounded-3xl bg-surface" />
           <div className="space-y-3.5">
@@ -47,7 +47,7 @@ export default function CustomerOrderHistoryPage() {
   }
 
   return (
-    <section className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary">
+    <section className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary">
       {/* Studio Grid Backdrop */}
       <div
         aria-hidden="true"

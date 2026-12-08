@@ -16,7 +16,7 @@ SHOP.CO is the frontend for an API-backed online store. The Next.js application 
 - **Arabic and English** — Arabic is the default locale; layout direction switches between RTL and LTR with the selected language.
 - **Appearance and accessibility** — light and dark themes, adjustable text size and line spacing, higher contrast, and reduced-motion preferences.
 - **Notifications** — an in-app notification inbox, configurable local notification preferences, and live updates through Socket.IO when configured.
-- **Installable PWA** — app manifest, home-screen icons, standalone display mode, launch screen, and a basic offline fallback.
+- **Installable PWA** — app manifest, home-screen and Apple touch icons, standalone display mode, app-like touch behavior (no tap delay, no pull-to-refresh, safe-area aware), launch screen, and a basic offline fallback.
 
 ## Technology
 
@@ -25,10 +25,10 @@ SHOP.CO is the frontend for an API-backed online store. The Next.js application 
 | Framework | Next.js App Router 16, React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS 4, shared semantic design tokens |
-| UI and motion | MUI, Base UI, Framer Motion, GSAP, Lucide |
+| UI and motion | Tailwind components, Framer Motion (interaction-driven only), Lucide icons, CSS keyframes for ambient motion |
 | Client state | Zustand and React context |
 | Data and networking | Axios, Next.js rewrites, Socket.IO Client |
-| Charts | Recharts |
+| Images | `next/image` with a custom Cloudinary loader (`src/lib/imageLoader.ts`) |
 | Testing | Vitest |
 
 ## Requirements
@@ -79,12 +79,23 @@ For local development, configure the backend to accept the frontend origin and c
 ```bash
 npm run dev        # Start the development server
 npm run lint       # Run ESLint
-npm run typecheck  # Run TypeScript without emitting files
+npm run typecheck  # Run TypeScript without emitting files (CI runs lint, typecheck, test, build)
 npm test           # Run the Vitest test suite
 npm run test:watch # Run Vitest in watch mode
 npm run build      # Create a production build
 npm start          # Serve the production build
 ```
+
+## Performance conventions
+
+The app was audited for jank and slow interaction; the rules below keep it fast. Details and the reasoning are in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+- No continuous `requestAnimationFrame`/WebGL loops, and no infinite JavaScript-driven animation in fixed or always-visible chrome. Ambient motion is a CSS keyframe on `transform`/`opacity` (`rotate`, `scale`).
+- Avoid `backdrop-filter`, large animated `filter: blur`, and `background-attachment: fixed` on persistent layers. Short-lived modal scrims may blur.
+- Route transitions never block navigation (CSS enter animation, no `AnimatePresence mode="wait"`).
+- Subscribe to Zustand with selectors (`useStore((s) => s.x)`), never `useStore()`.
+- Every `next/image` needs accurate `sizes`; only the LCP image gets `priority`.
+- Prefer Lucide or inline SVG over adding another icon pack, and check bundle impact before adding UI libraries.
 
 ## Application routes
 
@@ -152,4 +163,6 @@ See [Accessibility and preferences](docs/ACCESSIBILITY_AND_PREFERENCES.md) and [
 - [PWA installation, caching, and notifications](docs/PWA.md)
 - [Accessibility and user preferences](docs/ACCESSIBILITY_AND_PREFERENCES.md)
 - [Theme system](docs/THEME_SYSTEM.md)
+- [Performance guide](docs/PERFORMANCE.md)
+- [Changelog](CHANGELOG.md)
 

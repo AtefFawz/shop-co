@@ -52,7 +52,7 @@ export default function AdminProductCatalogView({
   return (
     <div
       dir={direction}
-      className="relative isolate min-h-screen overflow-hidden bg-surface-subtle py-6 text-primary sm:py-8"
+      className="relative isolate min-h-dvh overflow-hidden bg-surface-subtle py-6 text-primary sm:py-8"
     >
       {/* GPU Entrance & 3D Card Styles */}
       <style>{`

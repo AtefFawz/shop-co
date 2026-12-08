@@ -168,7 +168,7 @@ export default function AdminProductCreatePage() {
   };
 
   return (
-    <main dir={direction} className="min-h-screen bg-surface-subtle">
+    <main dir={direction} className="min-h-dvh bg-surface-subtle">
       <div className="Responsive w-full py-10">
         {/* Header */}
         <header className="mb-6 sm:mb-8 flex items-center gap-4">

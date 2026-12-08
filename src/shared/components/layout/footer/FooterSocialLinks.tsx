@@ -3,14 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaFacebookF, FaGithub, FaInstagram, FaTwitter } from "react-icons/fa";
 import { Globe } from "lucide-react";
+import { SOCIAL_ICONS } from "./socialIcons";
 
 const SOCIALS = [
-  { Icon: FaTwitter, label: "Twitter", href: "#" },
-  { Icon: FaFacebookF, label: "Facebook", href: "#" },
-  { Icon: FaInstagram, label: "Instagram", href: "#" },
-  { Icon: FaGithub, label: "GitHub", href: "#" },
+  { Icon: SOCIAL_ICONS.twitter, label: "Twitter", href: "#" },
+  { Icon: SOCIAL_ICONS.facebook, label: "Facebook", href: "#" },
+  { Icon: SOCIAL_ICONS.instagram, label: "Instagram", href: "#" },
+  { Icon: SOCIAL_ICONS.github, label: "GitHub", href: "#" },
 ];
 
 export const FooterSocialLinks = () => {
@@ -75,7 +75,7 @@ export const FooterSocialLinks = () => {
                 whileTap={{ scale: 0.92 }}
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong/90 bg-surface text-primary shadow-xs transition-colors duration-200 hover:border-border-strong hover:bg-action hover:text-on-action"
               >
-                <Icon className="text-sm" />
+                <Icon className="size-3.5" />
               </motion.a>
             </div>
           );

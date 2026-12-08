@@ -1,4 +1,4 @@
-const CACHE_NAME = "shopco-pwa-v2";
+const CACHE_NAME = "shopco-pwa-v3";
 const OFFLINE_URL = "/offline.html";
 const STATIC_PREFIXES = ["/_next/static/", "/icons/"];
 const APP_ICON = "/icons/shopco-192.png";
@@ -6,7 +6,7 @@ const APP_ICON = "/icons/shopco-192.png";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll([OFFLINE_URL, APP_ICON, "/icons/shopco-512.png"]))
+      .then((cache) => cache.addAll([OFFLINE_URL, APP_ICON, "/icons/shopco-512.png", "/icons/apple-touch-icon.png"]))
       .then(() => self.skipWaiting()),
   );
 });

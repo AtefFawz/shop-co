@@ -45,10 +45,16 @@ function applyDocumentTheme(theme: Theme, persist = true) {
     }
   }
 
-  const themeColor = document.querySelector<HTMLMetaElement>(
-    'meta[name="theme-color"]',
-  );
-  themeColor?.setAttribute("content", theme === "dark" ? "#101310" : "#f5f4ef");
+  // Keep the browser/status-bar color in sync with the chosen in-app theme (which can
+  // differ from the OS preference the media-scoped <meta> tags follow). Colors match
+  // --app-bg in globals.css.
+  const color = theme === "dark" ? "#0b1020" : "#f5f6fc";
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((meta) => {
+      meta.removeAttribute("media");
+      meta.setAttribute("content", color);
+    });
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

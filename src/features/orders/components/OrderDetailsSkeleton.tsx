@@ -2,7 +2,7 @@
 
 export default function OrderDetailsSkeleton() {
   return (
-    <section className="page-section min-h-screen bg-surface-subtle">
+    <section className="page-section min-h-dvh bg-surface-subtle">
       <div className="Responsive animate-pulse space-y-6">
         {/* Top Action Bar Skeleton */}
         <div className="flex items-center justify-between rounded-3xl bg-surface p-4 shadow-2xs sm:px-6">

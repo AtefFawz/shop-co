@@ -13,6 +13,7 @@ export default function EngagementListPage({ type }: { type: "saved" | "recent" 
   const [loading, setLoading] = useState(true);
   const isSaved = type === "saved";
   const load = () => { setLoading(true); fetchEngagements(type).then(setItems).catch(() => toast.error(locale === "ar" ? "سجّل الدخول لعرض هذه القائمة" : "Sign in to view this list")).finally(() => setLoading(false)); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- reload only when the list type changes
   useEffect(() => { load(); }, [type]);
   const remove = async (id: string) => { try { await removeSaved(id); setItems((prev) => prev.filter((item) => item.product?._id !== id)); } catch { toast.error(locale === "ar" ? "تعذر حذف المنتج" : "Could not remove item"); } };
   const title = isSaved ? (locale === "ar" ? "محفوظ لوقت لاحق" : "Saved for later") : (locale === "ar" ? "شوهدت مؤخرًا" : "Recently viewed");

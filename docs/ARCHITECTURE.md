@@ -6,7 +6,7 @@ SHOP.CO uses the Next.js App Router for routing and application composition. Rou
 
 | Directory | Responsibility |
 | --- | --- |
-| `src/app/` | App Router route adapters, root and route-group layouts, metadata, error/loading boundaries, and small route handlers. |
+| `src/app/` | App Router route adapters, root and route-group layouts, metadata, error/loading boundaries (the global `loading.tsx` is a lightweight static spinner), and small route handlers. |
 | `src/features/` | Storefront and business domains. Each feature owns its pages, components, and feature-specific data. |
 | `src/shared/` | Components and providers shared across features, including navigation, layout, localization, theme, motion, and preferences. |
 | `src/lib/` | API clients, authentication/session helpers, Socket.IO setup, formatting, and domain utilities. |

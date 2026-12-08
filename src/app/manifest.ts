@@ -17,6 +17,8 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: "auto",
     categories: ["shopping", "lifestyle"],
     prefer_related_applications: false,
+    // Re-use the open app window when a link/notification targets the site.
+    launch_handler: { client_mode: "navigate-existing" },
     icons: [
       {
         src: "/icons/shopco-192.png",

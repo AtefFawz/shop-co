@@ -42,10 +42,6 @@ export const ShopCatalogView = () => {
     currentSize,
     currentIsSale,
     currentInStock,
-    filterByColor,
-    filterBySize,
-    filterBySale,
-    filterInStock,
     hydrateFilters,
     resetFilter,
   } = useFilterStore((state) => state);
@@ -183,7 +179,7 @@ export const ShopCatalogView = () => {
   return (
     <section
       dir={direction}
-      className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary"
+      className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary"
     >
       {/* Subtle Studio Grid Backdrop */}
       <div

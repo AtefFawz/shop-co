@@ -71,7 +71,7 @@ export default function BestSellingProductsPage() {
   return (
     <section
       dir={direction}
-      className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary"
+      className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary"
     >
       {/* GPU 3D Pedestal Hover Styles */}
       <style>{`

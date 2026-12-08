@@ -33,7 +33,7 @@ import NavIcons from "@/shared/components/navigation/HeaderActionIcons";
 import api from "@/lib/api";
 import SearchBar from "@/features/catalog/components/ProductSearchBar";
 import NotificationDropdown from "@/features/notifications/components/NotificationDropdown";
-import StrokeText from "@/shared/components/motion/StrokeText";
+import BrandWordmark from "@/shared/components/ui/BrandWordmark";
 import ThemeToggle from "@/shared/theme/ThemeToggle";
 import LocaleSwitcher from "@/shared/i18n/LocaleSwitcher";
 import { useLocale } from "@/shared/i18n/LocaleProvider";
@@ -165,7 +165,7 @@ export default function MobileStorefrontNavbar() {
     : { type: "spring" as const, stiffness: 340, damping: 30 };
 
   return (
-    <header className="relative z-40 block xl:hidden">
+    <div className="relative z-40 block xl:hidden">
       {/* ==================== HEADER ==================== */}
       <nav
         aria-label={t("navMainHeader")}
@@ -216,22 +216,7 @@ export default function MobileStorefrontNavbar() {
             onClick={closeMenu}
             className="flex min-w-0 items-center"
           >
-            <StrokeText
-              text="SHOP.CO"
-              strokeColor="var(--text-primary)"
-              fillColor="var(--text-primary)"
-              strokeWidth={1.2}
-              drawDuration={1.5}
-              fillDelay={0.25}
-              stagger={0.05}
-              ease="power2.out"
-              trigger="loop"
-              fillMode="wipe"
-              fontSize={20}
-              fontWeight={900}
-              letterSpacing={-1.5}
-              reverse={false}
-            />
+            <BrandWordmark size={20} />
           </Link>
         </div>
 
@@ -690,6 +675,6 @@ export default function MobileStorefrontNavbar() {
           </AnimatePresence>,
           document.body,
         )}
-    </header>
+    </div>
   );
 }

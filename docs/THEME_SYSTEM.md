@@ -37,7 +37,7 @@ The storefront and administration interface share one semantic color system defi
 1. Prefer semantic tokens over hard-coded surface and text colors.
 2. Pair solid status backgrounds with the matching `text-on-*` foreground token.
 3. Keep product swatches, third-party brand colors, and illustration colors local to the element that owns them.
-4. Use `useThemePalette()` for Canvas/WebGL code that cannot consume CSS variables directly.
+4. Read colors from CSS variables (`getComputedStyle`) if Canvas/WebGL code ever needs them; avoid adding continuous canvas loops (see [Performance](PERFORMANCE.md)).
 5. Avoid adding `dark:` variants when a shared semantic token already adapts to the active theme.
 6. Respect reduced-motion preferences when adding animations or transitions.
 

@@ -2,7 +2,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { cookies } from "next/headers";
-// @ts-ignore CSS side-effect imports are handled by Next.js.
 import "./globals.css";
 import { AuthWatcher } from "@/lib/AuthWatcher";
 import { Toaster } from "react-hot-toast";
@@ -85,13 +84,15 @@ export const metadata: Metadata = {
   creator: "SHOP.CO Studio",
   publisher: "SHOP.CO International",
   category: "fashion",
+  // "black" keeps the iOS status bar opaque so it never overlaps the fixed header
+  // (black-translucent would need safe-area-inset-top padding on every fixed bar).
   appleWebApp: {
     capable: true,
     title: "SHOP.CO",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "black",
   },
-  other: {
-    "mobile-web-app-capable": "yes",
+  icons: {
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 
   alternates: {
@@ -218,7 +219,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${plexArabic.variable} relative min-h-screen overflow-x-clip font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${plexArabic.variable} relative min-h-dvh overflow-x-clip font-sans antialiased`}
       >
         <ThemeProvider>
           <LocaleProvider initialLocale={initialLocale}>

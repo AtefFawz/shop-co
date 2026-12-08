@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import SearchBar from "@/features/catalog/components/ProductSearchBar";
-import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
-import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import {
   NAV_LINKS,
   getStorefrontNavLabel,
@@ -13,9 +11,9 @@ import NavIcons from "@/shared/components/navigation/HeaderActionIcons";
 import api from "@/lib/api";
 import { useEffect, useState } from "react";
 import NotificationDropdown from "@/features/notifications/components/NotificationDropdown";
-import StrokeText from "@/shared/components/motion/StrokeText";
+import BrandWordmark from "@/shared/components/ui/BrandWordmark";
 import { motion, LayoutGroup } from "framer-motion";
-import { Heart, LayoutGrid } from "lucide-react";
+import { CircleUserRound, Heart, LayoutGrid, ShoppingCart } from "lucide-react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import ThemeToggle from "@/shared/theme/ThemeToggle";
 import LocaleSwitcher from "@/shared/i18n/LocaleSwitcher";
@@ -51,7 +49,7 @@ export default function DesktopStorefrontNavbar() {
 
   const desktopIcons = [
     {
-      Icon: AddShoppingCartIcon,
+      Icon: ShoppingCart,
       key: "cart",
       label: t("navCart"),
       action: () => {
@@ -67,7 +65,7 @@ export default function DesktopStorefrontNavbar() {
       action: () => router.push("/wishlist"),
     },
     {
-      Icon: AccountCircleOutlinedIcon,
+      Icon: CircleUserRound,
       photo: photo,
       key: "profile",
       label: t("navProfile"),
@@ -87,7 +85,7 @@ export default function DesktopStorefrontNavbar() {
       // the action icons, so the compact navigation is used until xl.
       className="hidden xl:block w-full sticky top-0 z-50 "
     >
-      <header className="Responsive flex items-center justify-between gap-2 py-3 lg:gap-5 xl:gap-8">
+      <div className="Responsive flex items-center justify-between gap-2 py-3 lg:gap-5 xl:gap-8">
         <div className="flex items-center gap-2.5 lg:gap-6 xl:gap-10 shrink-0">
           <motion.div
             initial={{ opacity: 0, filter: "blur(4px)" }}
@@ -96,23 +94,7 @@ export default function DesktopStorefrontNavbar() {
             className="shrink-0"
           >
             <Link href="/" className="cursor-pointer block">
-              <StrokeText
-                text="SHOP.CO"
-                strokeColor="var(--text-primary)"
-                fillColor="var(--text-primary)"
-                strokeWidth={1.6}
-                drawDuration={1.5}
-                fillDelay={0.25}
-                stagger={0.05}
-                ease="power2.out"
-                trigger="loop"
-                fillMode="wipe"
-                fontSize={26}
-                fontWeight={900}
-                letterSpacing={-1.5}
-                reverse={false}
-                style={{ width: "fit-content" }}
-              />
+              <BrandWordmark size={26} />
             </Link>
           </motion.div>
 
@@ -204,7 +186,7 @@ export default function DesktopStorefrontNavbar() {
             <NotificationDropdown />
           </motion.div>
         </motion.div>
-      </header>
+      </div>
     </motion.div>
   );
 }

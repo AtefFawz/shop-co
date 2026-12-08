@@ -3,9 +3,8 @@ import { getInitials } from "@/lib/initials";
 
 
 import { useState, useMemo } from "react";
-import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import { motion } from "framer-motion";
-import { Star, MessageSquareQuote, ShieldCheck, Sparkles } from "lucide-react";
+import { BadgeCheck, Star, MessageSquareQuote, ShieldCheck, Sparkles } from "lucide-react";
 import { Product } from "@/types";
 import StarRating from "@/shared/components/feedback/StarRating";
 import Heading from "@/shared/components/ui/SectionHeading";
@@ -176,7 +175,7 @@ export const ProductReviewList = ({ item }: { item: Product }) => {
                         <span className="truncate text-xs font-black uppercase tracking-tight text-primary sm:text-sm">
                           {e.fullName}
                         </span>
-                        <VerifiedRoundedIcon className="!text-sm text-success" />
+                        <BadgeCheck aria-hidden="true" size={14} className="text-success" />
                       </div>
                       <span className="block text-xs font-bold uppercase tracking-wider text-muted">
                         {t("reviewVerifiedClient")}

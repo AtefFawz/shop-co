@@ -11,6 +11,26 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<InstallChoice>;
 }
 
+const DISMISSED_KEY = "shopco-install-dismissed-at";
+const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+
+function wasRecentlyDismissed(): boolean {
+  try {
+    const at = Number(window.localStorage.getItem(DISMISSED_KEY));
+    return Number.isFinite(at) && at > 0 && Date.now() - at < DISMISS_COOLDOWN_MS;
+  } catch {
+    return false;
+  }
+}
+
+function rememberDismissal() {
+  try {
+    window.localStorage.setItem(DISMISSED_KEY, String(Date.now()));
+  } catch {
+    // Storage can be unavailable (private mode); the prompt then just reappears next visit.
+  }
+}
+
 export default function PWAInstallPrompt() {
   const { locale } = useLocale();
   const isArabic = locale === "ar";
@@ -26,6 +46,7 @@ export default function PWAInstallPrompt() {
       window.matchMedia("(display-mode: standalone)").matches ||
       ("standalone" in navigator && Boolean((navigator as Navigator & { standalone?: boolean }).standalone));
     setIsStandalone(standalone);
+    if (wasRecentlyDismissed()) setDismissed(true);
     const isAppleMobile =
       /iphone|ipad|ipod/i.test(window.navigator.userAgent) ||
       (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
@@ -66,6 +87,7 @@ export default function PWAInstallPrompt() {
       await installEvent.prompt();
       const choice = await installEvent.userChoice;
       if (choice.outcome === "accepted") setDismissed(true);
+      else rememberDismissal();
       setInstallEvent(null);
     } catch (error) {
       console.error("SHOP.CO installation prompt failed:", error);
@@ -78,7 +100,7 @@ export default function PWAInstallPrompt() {
     <aside
       dir={isArabic ? "rtl" : "ltr"}
       aria-label={isArabic ? "تثبيت تطبيق SHOP.CO" : "Install SHOP.CO"}
-      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-[100] mx-auto w-auto max-w-md rounded-2xl border border-border bg-surface/95 p-3 text-primary shadow-[var(--shadow-floating)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-5 sm:w-full"
+      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-[100] mx-auto w-auto max-w-md rounded-2xl border border-border bg-surface p-3 text-primary shadow-[var(--shadow-floating)] sm:inset-x-auto sm:bottom-5 sm:w-full"
     >
       <div className="flex items-center gap-3">
         <Image
@@ -107,7 +129,10 @@ export default function PWAInstallPrompt() {
         </button>
         <button
           type="button"
-          onClick={() => setDismissed(true)}
+          onClick={() => {
+            rememberDismissal();
+            setDismissed(true);
+          }}
           aria-label={isArabic ? "إغلاق" : "Dismiss"}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-surface-muted hover:text-primary"
         >

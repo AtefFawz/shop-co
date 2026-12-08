@@ -1,6 +1,6 @@
 "use client";
 
-import CheckIcon from "@mui/icons-material/Check";
+import { Check } from "lucide-react";
 import { toHex } from "@/lib/colorPalette";
 
 type ProductColorSelectorProps = {
@@ -49,9 +49,12 @@ export default function ProductColorSelector({
             }`}
           >
             {isSelected && (
-              <CheckIcon
+              <Check
                 aria-hidden="true"
-                sx={{ fontSize: 19, color: isLightColor ? "#202124" : "#ffffff", filter: isLightColor ? "none" : "drop-shadow(0 1px 2px rgba(0,0,0,.65))" }}
+                size={19}
+                strokeWidth={3}
+                color={isLightColor ? "#202124" : "#ffffff"}
+                style={{ filter: isLightColor ? "none" : "drop-shadow(0 1px 2px rgba(0,0,0,.65))" }}
               />
             )}
           </button>

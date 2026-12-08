@@ -23,7 +23,6 @@ import {
   Truck,
   RotateCcw,
   ShieldCheck,
-  Bell,
   Sparkles,
   Share2,
   Maximize2,
@@ -136,7 +135,7 @@ export default function ProductDetailsPage({
   // Bespoke 3D Skeleton Loader
   if (isLoading) {
     return (
-      <section className="page-section min-h-screen bg-surface-subtle">
+      <section className="page-section min-h-dvh bg-surface-subtle">
         <div className="Responsive animate-pulse space-y-6">
           <div className="h-12 w-full rounded-3xl bg-surface" />
           <div className="grid grid-cols-1 gap-8 rounded-4xl bg-surface p-6 md:grid-cols-12 sm:p-8">
@@ -177,7 +176,7 @@ export default function ProductDetailsPage({
   const shortSku = (productItem._id || "").slice(-6).toUpperCase();
 
   return (
-    <section dir={direction} className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary">
+    <section dir={direction} className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary">
       {/* Subtle Studio Grid Backdrop */}
       <div
         aria-hidden="true"

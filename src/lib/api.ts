@@ -102,6 +102,8 @@ api.interceptors.response.use(
           typeof window !== "undefined" &&
           !window.location.pathname.startsWith("/auth")
         ) {
+          // Full reload on purpose: drops all in-memory auth state.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.assign("/auth/signin?reason=session-expired");
         }
         return Promise.reject(refreshError);

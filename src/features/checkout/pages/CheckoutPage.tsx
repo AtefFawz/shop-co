@@ -23,7 +23,8 @@ export default function CheckoutPage() {
   const { t } = useLocale();
   const [loading, setLoading] = useState(false);
   const idempotencyKey = useRef<string | null>(null);
-  const { stack, clearCart } = useCartStore();
+  const stack = useCartStore((s) => s.stack);
+  const clearCart = useCartStore((s) => s.clearCart);
   const cartItems = stack.filter(
     (item) => item.isChose !== false && !isOutOfStock(item),
   );
@@ -126,7 +127,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <section className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary">
+    <section className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary">
       {/* Subtle Architectural Studio Grid */}
       <div
         aria-hidden="true"

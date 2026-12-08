@@ -54,7 +54,6 @@ export default function AdminProductEditPage({
     if (id) void fetchProduct(id);
   }, [id, fetchProduct]);
 
-  const itemId = item._id;
   const itemPhoto = item.photo;
   const itemImages = item.images;
 
@@ -175,7 +174,7 @@ export default function AdminProductEditPage({
     return (
       <div
         dir={direction}
-        className="min-h-screen flex items-center justify-center bg-surface-subtle"
+        className="min-h-dvh flex items-center justify-center bg-surface-subtle"
       >
         <div className="flex flex-col items-center gap-4">
           <div className="w-10 h-10 animate-spin rounded-full border-2 border-border-strong border-t-transparent" />
@@ -198,7 +197,7 @@ export default function AdminProductEditPage({
   return (
     <main
       dir={direction}
-      className="page-section min-h-screen bg-surface-subtle"
+      className="page-section min-h-dvh bg-surface-subtle"
     >
       <div className="mx-auto w-full  ">
         {/* Header */}

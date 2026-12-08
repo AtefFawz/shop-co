@@ -214,7 +214,7 @@ export default function OrderDetailsPage() {
   }
 
   return (
-    <section className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary">
+    <section className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary">
       {/* ================================================================== */}
       {/* GPU 3D ANIMATIONS & PRINT STYLES                                   */}
       {/* ================================================================== */}

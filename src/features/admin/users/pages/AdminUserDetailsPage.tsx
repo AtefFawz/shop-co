@@ -172,7 +172,7 @@ export default async function AdminUserDetailsPage({
   return (
     <div
       dir={direction}
-      className="relative isolate min-h-screen overflow-hidden bg-surface-subtle py-6 text-primary sm:py-8"
+      className="relative isolate min-h-dvh overflow-hidden bg-surface-subtle py-6 text-primary sm:py-8"
     >
       {/* ================================================================== */}
       {/* GPU 3D ANIMATIONS & HOLOGRAPHIC CARD STYLES                        */}

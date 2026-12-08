@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { brandCatalogItems } from "@/features/home/data/brandCatalog";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useLocale } from "@/shared/i18n/LocaleProvider";

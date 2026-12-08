@@ -191,7 +191,7 @@ export const MobileAdminNavigation = ({
           animate={{ y: 0, opacity: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0.7 }}
           transition={reduceMotion ? { duration: 0.12 } : spring}
-          className="fixed inset-x-0 bottom-0 z-[71] mx-auto flex max-h-[84dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-border/80 bg-surface/95 shadow-[0_-24px_80px_rgba(0,0,0,0.24)] backdrop-blur-3xl sm:bottom-3 sm:rounded-3xl"
+          className="fixed inset-x-0 bottom-0 z-[71] mx-auto flex max-h-[84dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-border/80 bg-surface shadow-[0_-24px_80px_rgba(0,0,0,0.24)] sm:bottom-3 sm:rounded-3xl"
           style={{ paddingBottom: "max(env(safe-area-inset-bottom), 12px)" }}
         >
           <div className="shrink-0 px-5 pb-3 pt-3">
@@ -420,7 +420,7 @@ export const MobileAdminNavigation = ({
         initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={spring}
-        className="relative mx-auto w-full max-w-[460px] rounded-3xl border border-border/80 bg-surface/90 p-1.5 shadow-card ring-1 ring-focus/[0.035] backdrop-blur-2xl sm:rounded-3xl sm:p-2"
+        className="relative mx-auto w-full max-w-[460px] rounded-3xl border border-border/80 bg-surface p-1.5 shadow-card ring-1 ring-focus/[0.035] sm:rounded-3xl sm:p-2"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
         <span

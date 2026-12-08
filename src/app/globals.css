@@ -234,16 +234,10 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   overflow-x: clip;
-  background:
-    radial-gradient(
-      ellipse 80% 34% at 50% 0%,
-      color-mix(in srgb, var(--accent) 7%, transparent),
-      transparent 72%
-    ),
-    var(--app-bg);
-  background-attachment: fixed;
+  background: var(--app-bg);
   color: var(--text-primary);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
@@ -252,6 +246,38 @@ body {
   transition:
     background-color 220ms ease,
     color 220ms ease;
+}
+
+/*
+ * Ambient top glow. It lives on a fixed pseudo-element instead of
+ * `background-attachment: fixed`, which forces the browser to repaint the whole
+ * viewport on every scroll frame. A fixed layer is composited once and stays put.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 34% at 50% 0%,
+    color-mix(in srgb, var(--accent) 7%, transparent),
+    transparent 72%
+  );
+}
+
+/* Page enter animation (opacity only, so it never creates a containing block for fixed children). */
+@keyframes route-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.route-enter {
+  animation: route-enter 180ms ease-out both;
 }
 
 /* Keep form controls and interactive text on the same font system. */
@@ -777,4 +803,155 @@ html[data-reduce-motion="true"] *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/*
+ * Hero ornaments. Plain CSS keyframes on `rotate`/`scale` run on the compositor, unlike
+ * JS-driven loops that wake the main thread every frame. The reduced-motion rules above
+ * already shorten these to a single frame.
+ */
+@keyframes hero-orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes hero-twinkle-a {
+  50% {
+    rotate: 90deg;
+    scale: 1.2;
+  }
+  100% {
+    rotate: 180deg;
+  }
+}
+
+@keyframes hero-twinkle-b {
+  from {
+    rotate: 180deg;
+  }
+  50% {
+    rotate: 90deg;
+    scale: 1.25;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+.hero-orbit {
+  animation: hero-orbit 42s linear infinite;
+}
+
+.hero-twinkle-a {
+  animation: hero-twinkle-a 8s ease-in-out infinite;
+}
+
+.hero-twinkle-b {
+  animation: hero-twinkle-b 6s ease-in-out infinite;
+}
+
+/* Native price slider (replaces MUI Slider). Uses --fill set inline for the track. */
+.price-range {
+  width: 100%;
+  height: 20px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.price-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--action) var(--fill, 100%), var(--border-strong) var(--fill, 100%));
+}
+.price-range::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--action) var(--fill, 100%), var(--border-strong) var(--fill, 100%));
+}
+.price-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7.5px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--action);
+}
+.price-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--action);
+}
+.price-range:focus-visible { outline: none; }
+.price-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px var(--focus-ring); }
+.price-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px var(--focus-ring); }
+
+@keyframes sheet-enter {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-enter { animation: sheet-enter 220ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-enter, .route-enter { animation: none; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* App-like touch behavior (phones / installed PWA)                            */
+/* -------------------------------------------------------------------------- */
+
+/* Removes the 300ms tap delay and double-tap-to-zoom on controls. Pinch zoom stays. */
+a,
+button,
+summary,
+label,
+select,
+input,
+textarea,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+/* iOS zooms the page when a focused field is smaller than 16px. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Only when launched from the home screen: behave like a native shell. */
+@media (display-mode: standalone) {
+  html,
+  body {
+    /* No rubber-band bounce / pull-to-refresh that reloads the whole app. */
+    overscroll-behavior-y: none;
+  }
+
+  a,
+  button,
+  img,
+  [role="button"],
+  nav {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Keep text in content areas and forms selectable/copyable. */
+  p,
+  h1,
+  h2,
+  h3,
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }

@@ -41,7 +41,7 @@ export default function OrderConfirmationPage() {
   const shortId = orderId ? orderId.slice(-6).toUpperCase() : "ATELIER";
 
   return (
-    <section dir={direction} className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary">
+    <section dir={direction} className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary">
       {/* Subtle Studio Grid Backdrop */}
       <div
         aria-hidden="true"

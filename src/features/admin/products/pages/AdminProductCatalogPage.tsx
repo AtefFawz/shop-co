@@ -34,6 +34,7 @@ export default async function AdminProductCatalogPage({
   const statsObj = productsData?.stats || {};
   const onSaleCount =
     statsObj.onSaleCount ??
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped API payload
     productList.filter((p: any) => (p.discount ?? 0) > 0 || p.onSale).length;
   const lowStockCount =
     statsObj.lowStockCount ??

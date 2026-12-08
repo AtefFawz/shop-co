@@ -27,6 +27,8 @@ export const signOut = async () => {
     Cookies.remove("role", { path: "/" });
     useUserStore.getState().clearUser();
     useSocketStore.getState().setSocketReady(false);
+    // Full reload on purpose: drops all in-memory state after logout.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign("/auth/signin");
   }
 };

@@ -7,7 +7,7 @@ export default async function ClientLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <LayoutProvider>
         <main id="main-content" className="min-w-0 flex-1">
           <PageTransition>{children}</PageTransition>

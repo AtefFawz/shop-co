@@ -45,7 +45,7 @@ export default function NotFound() {
     <main
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="page-section relative isolate flex min-h-screen w-full flex-col items-center justify-between overflow-hidden bg-surface-subtle px-4 text-center text-primary select-none sm:px-8"
+      className="page-section relative isolate flex min-h-dvh w-full flex-col items-center justify-between overflow-hidden bg-surface-subtle px-4 text-center text-primary select-none sm:px-8"
     >
       {/* ================================================================== */}
       {/* GPU 3D ANIMATIONS                                                  */}

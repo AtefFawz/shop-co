@@ -138,7 +138,7 @@ function OAuthContent() {
     <main
       dir={direction}
       className="page-section
-        relative isolate flex min-h-screen items-center justify-center
+        relative isolate flex min-h-dvh items-center justify-center
         overflow-hidden bg-surface-subtle px-4
         font-sans text-primary selection:bg-action
         selection:text-on-action
@@ -336,7 +336,7 @@ export default function GoogleOAuthCallbackPage() {
       fallback={
         <div
           className="
-          flex min-h-screen items-center justify-center
+          flex min-h-dvh items-center justify-center
           bg-surface-subtle
         "
         >

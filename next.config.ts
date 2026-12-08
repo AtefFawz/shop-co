@@ -31,34 +31,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
-    // Kept off because product images come from arbitrary hosts; remote images
-    // are optimised via Cloudinary f_auto/q_auto (see lib/imageUrl.ts) and the
-    // local assets are pre-compressed WebP. Re-enable once all hosts are listed.
-    unoptimized: true,
-    qualities: [75, 85, 90, 95],
-    remotePatterns: [
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "4000",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "shop-co-1fqm.vercel.app",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "shop-co-jfqp.vercel.app",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-        pathname: "/**",
-      },
-    ],
+    // Resizing/re-encoding is delegated to Cloudinary through a custom loader, so
+    // `sizes` on <Image> really changes the bytes downloaded (see lib/imageLoader.ts).
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
   },
   async rewrites() {
     return [

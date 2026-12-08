@@ -1,37 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Slider from "@mui/material/Slider";
-import { styled } from "@mui/material/styles";
-import Box from "@mui/material/Box";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useFilterStore } from "@/store/filterStore";
 import { useLocale } from "@/shared/i18n/LocaleProvider";
 import { formatCurrency } from "@/lib/formatCurrency";
-
-const ThemeAwareSlider = styled(Slider)({
-  color: "var(--action)",
-  height: 5,
-  "& .MuiSlider-track": { border: "none", borderRadius: 999 },
-  "& .MuiSlider-rail": { opacity: 0.65, backgroundColor: "var(--border-strong)" },
-  "& .MuiSlider-thumb": {
-    height: 20,
-    width: 20,
-    backgroundColor: "var(--surface)",
-    border: "3px solid var(--action)",
-    "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
-      boxShadow: "0 0 0 6px var(--focus-ring)",
-    },
-    "&::before": { display: "none" },
-  },
-  "& .MuiSlider-valueLabel": {
-    fontSize: "0.625rem",
-    fontWeight: 900,
-    background: "var(--action)",
-    color: "var(--text-on-action)",
-    borderRadius: 8,
-    padding: "3px 8px",
-  },
-});
 
 const MAX_PRICE = 5000;
 const PRESETS = [150, 500, 1500, MAX_PRICE];
@@ -67,17 +39,23 @@ export default function PriceRangeFilter() {
         </span>
       </div>
 
-      <Box sx={{ px: 1 }}>
-        <ThemeAwareSlider
-          valueLabelDisplay="auto"
-          value={price}
-          onChange={(_, v) => setPrice(v as number)}
-          onChangeCommitted={(_, v) => commit(v as number)}
+      <div className="px-1">
+        <input
+          type="range"
+          className="price-range"
+          aria-label={t("priceCeiling")}
+          aria-valuetext={price >= MAX_PRICE ? t("allPrices") : formatCurrency(price, locale)}
           min={0}
           max={MAX_PRICE}
-          valueLabelFormat={(v) => formatCurrency(v, locale)}
+          step={10}
+          value={price}
+          style={{ "--fill": `${(price / MAX_PRICE) * 100}%` } as CSSProperties}
+          onChange={(e) => setPrice(Number(e.target.value))}
+          onPointerUp={(e) => commit(Number(e.currentTarget.value))}
+          onKeyUp={(e) => commit(Number(e.currentTarget.value))}
+          onBlur={(e) => commit(Number(e.currentTarget.value))}
         />
-      </Box>
+      </div>
 
       <div className="mt-1 flex justify-between font-mono text-xs font-bold text-muted">
         <span>{formatCurrency(0, locale)}</span>

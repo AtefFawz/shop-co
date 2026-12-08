@@ -60,7 +60,7 @@ export const ShoppingCartView = () => {
   };
 
   return (
-    <section className="page-section relative isolate min-h-screen overflow-hidden bg-surface-subtle text-primary">
+    <section className="page-section relative isolate min-h-dvh overflow-hidden bg-surface-subtle text-primary">
       {/* Subtle Architectural Studio Grid */}
       <div
         aria-hidden="true"

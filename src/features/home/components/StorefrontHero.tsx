@@ -17,7 +17,6 @@ import {
   ArrowUpRight,
   MoveUpRight,
   Sparkles,
-  Star,
   ShieldCheck,
   Flame,
   Plus,
@@ -163,26 +162,14 @@ export default function StorefrontHero() {
           className="pointer-events-none absolute inset-0 bg-grid-subtle bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_85%_75%_at_50%_45%,#000_55%,transparent_100%)]"
         />
 
-        {/* Ambient Moving Studio Orbs */}
-        <motion.div
+        {/* Ambient studio glow: static gradients. Large blurred layers that animate are repainted every frame. */}
+        <div
           aria-hidden="true"
-          animate={
-            reduceMotion
-              ? undefined
-              : { x: [0, 30, 0], y: [0, -25, 0], scale: [1, 1.08, 1] }
-          }
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full bg-surface/95 blur-[115px]"
+          className="pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--surface)_95%,transparent),transparent)]"
         />
-        <motion.div
+        <div
           aria-hidden="true"
-          animate={
-            reduceMotion
-              ? undefined
-              : { x: [0, -35, 0], y: [0, 30, 0], scale: [1, 1.1, 1] }
-          }
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute right-[2%] top-[8%] h-[440px] w-[440px] rounded-full bg-surface/85 blur-[130px]"
+          className="pointer-events-none absolute right-[2%] top-[8%] h-110 w-110 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--surface)_85%,transparent),transparent)]"
         />
 
         {/* Main Section with your Responsive class + balanced vertical spacing */}
@@ -439,20 +426,14 @@ export default function StorefrontHero() {
                 {/* ------------------------------------------------------------ */}
                 {/* DEPTH LAYER -1 (translateZ -35px): 3D Gyroscopic Orbit Rings */}
                 {/* ------------------------------------------------------------ */}
-                <motion.div
+                <div
                   aria-hidden="true"
                   style={{ transform: "translateZ(-35px)" }}
-                  animate={reduceMotion ? undefined : { rotate: 360 }}
-                  transition={{
-                    duration: 42,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="pointer-events-none absolute -inset-4 z-0 m-auto aspect-square w-[98%] rounded-full border border-dashed border-border-strong/45 sm:-inset-6"
+                  className="hero-orbit pointer-events-none absolute -inset-4 z-0 m-auto aspect-square w-[98%] rounded-full border border-dashed border-border-strong/45 sm:-inset-6"
                 >
                   <span className="absolute left-[14%] top-[14%] h-3 w-3 rounded-full bg-action ring-4 ring-focus/10" />
                   <span className="absolute bottom-[14%] right-[14%] h-2 w-2 rounded-full bg-surface-hover" />
-                </motion.div>
+                </div>
 
                 {/* ------------------------------------------------------------ */}
                 {/* DEPTH LAYER 0 (Base): Main Architectural Monolith Frame      */}
@@ -599,39 +580,19 @@ export default function StorefrontHero() {
                   </motion.div>
 
                   {/* 3D Floating Sparkle Stars */}
-                  <motion.span
+                  <span
                     aria-hidden="true"
-                    animate={
-                      reduceMotion
-                        ? undefined
-                        : { rotate: [0, 90, 180], scale: [1, 1.2, 1] }
-                    }
-                    transition={{
-                      duration: 8,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="pointer-events-none absolute right-6 top-[20%] z-20 select-none text-3xl text-primary drop-shadow-sm sm:text-4xl"
+                    className="hero-twinkle-a pointer-events-none absolute right-6 top-[20%] z-20 select-none text-3xl text-primary drop-shadow-sm sm:text-4xl"
                   >
                     ✦
-                  </motion.span>
+                  </span>
 
-                  <motion.span
+                  <span
                     aria-hidden="true"
-                    animate={
-                      reduceMotion
-                        ? undefined
-                        : { rotate: [180, 90, 0], scale: [1, 1.25, 1] }
-                    }
-                    transition={{
-                      duration: 6,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="pointer-events-none absolute left-6 top-[48%] z-20 select-none text-xl text-secondary sm:text-2xl"
+                    className="hero-twinkle-b pointer-events-none absolute left-6 top-[48%] z-20 select-none text-xl text-secondary sm:text-2xl"
                   >
                     ✦
-                  </motion.span>
+                  </span>
 
                   {/* Bottom Studio Vignette */}
                   <div

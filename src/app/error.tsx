@@ -57,7 +57,7 @@ export default function Error({
     <main
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="page-section relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-surface-subtle px-4 text-center text-primary select-none"
+      className="page-section relative isolate flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-surface-subtle px-4 text-center text-primary select-none"
     >
       {/* ================================================================== */}
       {/* GPU 3D ANIMATIONS                                                  */}

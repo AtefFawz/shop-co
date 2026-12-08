@@ -132,7 +132,7 @@ export default function AdminDashboardClient({
     circumference - (healthyPercentage / 100) * circumference;
 
   return (
-    <div dir={direction} className="relative isolate min-h-screen overflow-hidden bg-surface-subtle py-6 text-primary sm:py-8">
+    <div dir={direction} className="relative isolate min-h-dvh overflow-hidden bg-surface-subtle py-6 text-primary sm:py-8">
       <style>{`
         @keyframes dashFadeUp {
           0% {

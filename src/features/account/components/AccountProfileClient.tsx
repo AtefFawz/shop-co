@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useMemo, useEffect } from "react";
+import React, { useState, useRef, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -163,7 +163,8 @@ export function AccountProfileClient() {
   }
 
   // ── 4. DERIVED USER & TELEMETRY DATA ──
-  const user: any = userData?.data?.user || userData?.user || {};
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped API payload
+  const user: Record<string, any> = userData?.data?.user || userData?.user || {};
   const {
     fullName = t("accountDefaultUser"),
     email = userData?.data?.email || "",
@@ -309,6 +310,7 @@ export function AccountProfileClient() {
                   src={avatar}
                   alt={fullName}
                   fill
+                  sizes="40px"
                   onError={() => setAvatarError(true)}
                   className="object-cover"
                 />
@@ -383,7 +385,7 @@ export function AccountProfileClient() {
           />
 
           {/* ── Sticky Command Topbar ── */}
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border/80 bg-surface/85 px-4 backdrop-blur-xl sm:px-7 lg:px-9">
+          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border/80 bg-surface px-4 sm:px-7 lg:px-9">
             <div className="flex min-w-0 items-center gap-3">
               <Link
                 href="/"
@@ -570,6 +572,7 @@ export function AccountProfileClient() {
                               alt={fullName}
                               fill
                               onError={() => setAvatarError(true)}
+                              sizes="96px"
                               className="object-cover transition-transform duration-500 group-hover/avatar:scale-110"
                             />
                           ) : (

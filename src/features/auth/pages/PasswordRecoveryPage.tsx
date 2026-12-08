@@ -6,19 +6,19 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useMotionTemplate, useTransform, useSpring } from "framer-motion";
 import {
-  FaEnvelope,
-  FaLock,
-  FaKey,
-  FaArrowLeft,
-  FaArrowRight,
-  FaCheck,
-  FaTimes,
-  FaEye,
-  FaEyeSlash,
-  FaShieldAlt,
-  FaFingerprint,
-  FaClock,
-} from "react-icons/fa";
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Clock,
+  Eye,
+  EyeOff,
+  Fingerprint,
+  KeyRound,
+  Lock,
+  Mail,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 
 import { useForgetPassword } from "@/hooks/useForgetPassword";
 import { useLocale } from "@/shared/i18n/LocaleProvider";
@@ -204,7 +204,7 @@ export default function PasswordRecoveryPage() {
     <main
       onMouseMove={handleMouseMove}
       dir={direction}
-      className="min-h-screen w-full overflow-x-clip bg-surface-subtle text-primary antialiased selection:bg-action selection:text-on-action"
+      className="min-h-dvh w-full overflow-x-clip bg-surface-subtle text-primary antialiased selection:bg-action selection:text-on-action"
     >
       <header className="relative overflow-hidden bg-action px-4 pb-4 pt-5 text-on-action sm:px-8 sm:pb-16 sm:pt-6 lg:hidden">
         <div
@@ -238,7 +238,7 @@ export default function PasswordRecoveryPage() {
         </div>
       </header>
 
-      <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-12">
+      <div className="grid min-h-dvh w-full grid-cols-1 lg:grid-cols-12">
         {/* ================= LEFT PANEL (6 Columns - Dark Vault) ================= */}
         <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#111111] p-10 text-white lg:col-span-6 lg:flex xl:p-14 2xl:p-18">
           {/* Mouse Spotlight */}
@@ -289,7 +289,7 @@ export default function PasswordRecoveryPage() {
                   otpStatus === "error" ? "bg-rose-500" : "bg-emerald-500"
                 }`}
               />
-              <FaShieldAlt
+              <ShieldCheck
                 className={
                   otpStatus === "error" ? "text-rose-500" : "text-emerald-500"
                 }
@@ -322,7 +322,7 @@ export default function PasswordRecoveryPage() {
                         : "bg-white text-black"
                   }`}
                 >
-                  <FaFingerprint size={11} />
+                  <Fingerprint size={11} />
                   <span className="text-xs font-black uppercase tracking-[0.2em]">
                     {otpStatus === "success"
                       ? t("recoveryIdentityConfirmed")
@@ -472,9 +472,9 @@ export default function PasswordRecoveryPage() {
                         }`}
                       >
                         {otpStatus === "success" ? (
-                          <FaCheck size={10} className="text-white" />
+                          <Check size={10} className="text-white" />
                         ) : otpStatus === "error" ? (
-                          <FaTimes size={10} className="text-white" />
+                          <X size={10} className="text-white" />
                         ) : isLit ? (
                           "•"
                         ) : (
@@ -511,7 +511,7 @@ export default function PasswordRecoveryPage() {
           <div className="relative z-10 flex items-center justify-between gap-4 border-t border-white/10 pt-5 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500">
             <span>© 2026 SHOP.CO</span>
             <span className="flex items-center gap-1.5 text-neutral-500">
-              <FaLock size={10} className="text-white" />
+              <Lock size={10} className="text-white" />
               {t("recoveryCryptoNote")}
             </span>
           </div>
@@ -620,7 +620,7 @@ export default function PasswordRecoveryPage() {
                                 : "bg-white text-black"
                             }`}
                           >
-                            <FaCheck size={7} />
+                            <Check size={7} />
                           </motion.span>
                         ) : active ? (
                           <span
@@ -743,7 +743,7 @@ export default function PasswordRecoveryPage() {
                     {visualStep === 1 && (
                       <Field
                         label={t("recoveryEmailLabel")}
-                        icon={<FaEnvelope size={11} />}
+                        icon={<Mail size={11} />}
                       >
                         <div
                           className={`relative flex items-center rounded-xl border transition-all duration-200 sm:rounded-2xl ${
@@ -759,7 +759,7 @@ export default function PasswordRecoveryPage() {
                                 : "text-muted"
                             }`}
                           >
-                            <FaEnvelope size={13} />
+                            <Mail size={13} />
                           </span>
                           <input
                             type="email"
@@ -781,7 +781,7 @@ export default function PasswordRecoveryPage() {
                     {visualStep === 2 && (
                       <Field
                         label={t("recoveryOtpLabel")}
-                        icon={<FaKey size={11} />}
+                        icon={<KeyRound size={11} />}
                         rightElement={
                           <motion.div
                             key={otpStatus}
@@ -799,15 +799,15 @@ export default function PasswordRecoveryPage() {
                           >
                             {otpStatus === "success" ? (
                               <>
-                                <FaCheck size={9} /> MATCHED
+                                <Check size={9} /> MATCHED
                               </>
                             ) : otpStatus === "error" ? (
                               <>
-                                <FaTimes size={9} /> INVALID
+                                <X size={9} /> INVALID
                               </>
                             ) : (
                               <>
-                                <FaClock size={9} /> {formatTime(timeLeft)}
+                                <Clock size={9} /> {formatTime(timeLeft)}
                               </>
                             )}
                           </motion.div>
@@ -939,7 +939,7 @@ export default function PasswordRecoveryPage() {
                                           delay: index * 0.06 + 0.1,
                                         }}
                                       >
-                                        <FaCheck
+                                        <Check
                                           size={14}
                                           className="text-white"
                                         />
@@ -970,7 +970,7 @@ export default function PasswordRecoveryPage() {
                       <>
                         <Field
                           label={t("recoveryNewPasswordLabel")}
-                          icon={<FaLock size={11} />}
+                          icon={<Lock size={11} />}
                         >
                           <PasswordInput
                             name="newPassword"
@@ -987,7 +987,7 @@ export default function PasswordRecoveryPage() {
 
                         <Field
                           label={t("recoveryConfirmPasswordLabel")}
-                          icon={<FaLock size={11} />}
+                          icon={<Lock size={11} />}
                         >
                           <PasswordInput
                             name="confirmPassword"
@@ -1056,7 +1056,7 @@ export default function PasswordRecoveryPage() {
                                     : "border border-border bg-surface text-muted"
                                 }`}
                               >
-                                <FaCheck size={7} />
+                                <Check size={7} />
                                 {rule.label}
                               </span>
                             ))}
@@ -1098,7 +1098,7 @@ export default function PasswordRecoveryPage() {
                         animate={{ scale: 1, opacity: 1 }}
                         className="flex items-center gap-2"
                       >
-                        <FaCheck size={12} /> {t("recoveryUnlocking")}
+                        <Check size={12} /> {t("recoveryUnlocking")}
                       </motion.span>
                     ) : otpStatus === "error" ? (
                       <motion.span
@@ -1106,7 +1106,7 @@ export default function PasswordRecoveryPage() {
                         animate={{ scale: 1, opacity: 1 }}
                         className="flex items-center gap-2"
                       >
-                        <FaTimes size={12} /> {t("recoveryInvalidCodeTitle")}
+                        <X size={12} /> {t("recoveryInvalidCodeTitle")}
                       </motion.span>
                     ) : isLoading ? (
                       <>
@@ -1122,7 +1122,7 @@ export default function PasswordRecoveryPage() {
                               ? t("recoveryVerifyCode")
                               : t("recoveryResetPassword")}
                         </span>
-                        <FaArrowRight
+                        <ArrowRight
                           size={10}
                           className="transition-transform group-hover:translate-x-1"
                         />
@@ -1155,7 +1155,7 @@ export default function PasswordRecoveryPage() {
                   href="/auth/signin"
                   className="group inline-flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-[0.13em] text-muted transition-colors hover:text-primary sm:text-xs"
                 >
-                  <FaArrowLeft
+                  <ArrowLeft
                     size={9}
                     className="transition-transform group-hover:-translate-x-1"
                   />
@@ -1233,7 +1233,7 @@ function PasswordInput({
       <span
         className={`ps-3.5 transition-colors sm:ps-4 ${focused ? "text-primary" : "text-muted"}`}
       >
-        <FaLock size={12} />
+        <Lock size={12} />
       </span>
 
       <input
@@ -1255,7 +1255,7 @@ function PasswordInput({
         aria-label={showPassword ? t("hidePassword") : t("showPassword")}
         className="me-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-primary focus:outline-none"
       >
-        {showPassword ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+        {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
       </button>
     </div>
   );

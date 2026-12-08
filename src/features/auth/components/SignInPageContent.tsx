@@ -76,7 +76,7 @@ export default function SignInPageContent() {
   };
 
   return (
-    <div dir={direction} className="relative flex min-h-screen w-full overflow-hidden bg-surface-subtle text-primary selection:bg-action selection:text-on-action">
+    <div dir={direction} className="relative flex min-h-dvh w-full overflow-hidden bg-surface-subtle text-primary selection:bg-action selection:text-on-action">
       {/* ================================================================== */}
       {/* LEFT — 3D INTERACTIVE EDITORIAL SHOWCASE (DESKTOP ONLY)            */}
       {/* ================================================================== */}
@@ -85,7 +85,7 @@ export default function SignInPageContent() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ perspective: "1300px" }}
-        className="relative hidden h-screen w-1/2 shrink-0 flex-col justify-between overflow-hidden border-r border-border-subtle bg-surface-subtle p-8 md:flex lg:p-12"
+        className="relative hidden h-dvh w-1/2 shrink-0 flex-col justify-between overflow-hidden border-r border-border-subtle bg-surface-subtle p-8 md:flex lg:p-12"
       >
         {/* Architectural Studio Grid */}
         <div
@@ -201,7 +201,7 @@ export default function SignInPageContent() {
       {/* ================================================================== */}
       {/* RIGHT — ARCHITECTURAL FORM PANEL                                   */}
       {/* ================================================================== */}
-      <div className="relative flex min-h-screen w-full flex-col justify-center overflow-y-auto px-4 py-10 sm:px-8 md:w-1/2 lg:px-14">
+      <div className="relative flex min-h-dvh w-full flex-col justify-center overflow-y-auto px-4 py-10 sm:px-8 md:w-1/2 lg:px-14">
         {/* Mobile Top Navigation */}
         <div className="mb-6 flex items-center justify-between md:hidden">
           <Link

@@ -8,7 +8,7 @@ The display preferences panel supports:
 
 - **Text size:** small, standard, and large.
 - **Line spacing:** standard or comfortable.
-- **Reduced motion:** reduces Framer Motion and GSAP movement and shortens or disables selected CSS transitions and smooth scrolling.
+- **Reduced motion:** reduces Framer Motion movement and shortens or disables selected CSS transitions and smooth scrolling.
 - **Higher contrast:** strengthens text, border, and focus-indicator contrast.
 
 Preferences are stored in `localStorage` under `shopco-display-preferences`. The provider normalizes stored values and applies the root document settings so that storefront and administration screens use the same preferences.

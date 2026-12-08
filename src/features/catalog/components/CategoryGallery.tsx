@@ -5,7 +5,7 @@ import Kids from "@/assets/category/kids.webp";
 import Men from "@/assets/category/man.webp";
 import Women from "@/assets/category/women.webp";
 import Image from "next/image";
-import { GoArrowUpRight } from "react-icons/go";
+import { ArrowUpRight } from "lucide-react";
 import { Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useFilterStore } from "@/store/filterStore";
@@ -134,7 +134,7 @@ export const CategoryGallery = () => {
               </div>
 
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary shadow-lg transition-all duration-300 group-hover/card:rotate-45 group-hover/card:scale-110 group-hover/card:bg-success group-hover/card:text-on-success">
-                <GoArrowUpRight size={22} />
+                <ArrowUpRight size={22} />
               </div>
             </div>
           </div>

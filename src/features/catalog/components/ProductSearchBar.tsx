@@ -318,7 +318,7 @@ function ProductSearchBarContent({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-x-0 top-full mt-2.5 overflow-hidden rounded-3xl border border-border bg-surface/95 shadow-panel backdrop-blur-2xl"
+            className="absolute inset-x-0 top-full mt-2.5 overflow-hidden rounded-3xl border border-border bg-surface shadow-panel"
           >
             {/* Top Progress Shimmer when Searching */}
             {isSearching && (

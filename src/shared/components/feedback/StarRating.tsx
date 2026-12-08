@@ -1,4 +1,4 @@
-import { IoMdStar } from "react-icons/io";
+import { Star } from "lucide-react";
 
 interface Props {
   rating: number;
@@ -11,9 +11,9 @@ export default function StarRating({ rating }: Props) {
         const isActive = starIndex <= rating;
 
         return (
-          <IoMdStar
+          <Star aria-hidden="true"
             key={starIndex}
-            className={`md:text-2xl text-lg  ${
+            className={`size-5 md:size-6 ${
               isActive
                 ? "fill-rating text-rating"
                 : "fill-border-strong text-subtle"
